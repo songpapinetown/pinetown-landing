@@ -139,9 +139,19 @@
   }
   .btn-ghost svg{color:var(--accent-ink)}
   .btn-ghost:hover{border-color:rgba(232,93,42,.55);color:var(--accent-ink);transform:translateY(-2px)}
+  .btn-sms{
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+    border:1px solid rgba(232,93,42,.42);
+    box-shadow:0 8px 20px -16px rgba(204,75,26,.5);
+  }
+  .btn-sms svg{color:var(--accent-ink)}
+  .btn-sms:hover{background:#FCE7D9;border-color:rgba(232,93,42,.65);transform:translateY(-2px)}
+  .btn-sms:active{transform:translateY(0)}
 
   .btn-hero{height:62px;padding:0 26px;font-size:18px}
   .btn-hero.btn-ghost{padding:0 22px;font-size:16.5px}
+  .btn-hero.btn-sms{padding:0 22px;font-size:16.5px}
 
   .copy-btn{
     display:inline-flex;align-items:center;gap:6px;
@@ -368,12 +378,26 @@
   .info-row dd{font-size:16px;font-weight:600;color:var(--ink);line-height:1.6;min-width:0}
   .addr-line{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
   .addr-line p{flex:1 1 240px;min-width:0;overflow-wrap:break-word}
-  .phone-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
-  .phone-line a{
+  .phone-stack{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .phone-item{min-width:0}
+  .phone-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .phone-label{display:block;font-size:13px;font-weight:700;color:var(--ink-3);letter-spacing:-0.01em}
+  .phone-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+  .phone-line a.tel-num{
     font-size:clamp(24px,2.5vw,30px);font-weight:800;letter-spacing:-0.02em;
     text-decoration:none;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25;
   }
-  .phone-line a:hover{color:var(--accent-ink)}
+  .phone-line a.tel-num:hover{color:var(--accent-ink)}
+  .sms-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:9px 13px;border-radius:999px;
+    background:var(--accent-soft);border:1px solid rgba(232,93,42,.42);
+    color:var(--accent-ink);font-size:13px;font-weight:800;letter-spacing:-0.01em;line-height:1;
+    text-decoration:none;white-space:nowrap;
+    transition:background-color .18s ease, border-color .18s ease;
+  }
+  .sms-chip svg{width:14px;height:14px}
+  .sms-chip:hover{background:#FCE7D9;border-color:rgba(232,93,42,.65)}
 
   .open-badge{
     display:inline-flex;align-items:center;gap:8px;
@@ -493,6 +517,7 @@
     .hero-actions{margin-top:24px;gap:10px}
     .btn-hero{height:56px;padding:0 20px;font-size:16.5px;flex:1 1 100%}
     .btn-hero.btn-ghost{flex:1 1 100%;font-size:15.5px;height:52px}
+    .btn-hero.btn-sms{flex:1 1 100%;font-size:15.5px;height:52px}
     .hero-meta{margin-top:16px;gap:10px 14px}
     .hero-hours{font-size:12.5px;line-height:1.5}
     .hero-photo img{border-radius:22px}
@@ -527,7 +552,8 @@
     .info-row{grid-template-columns:68px minmax(0,1fr);gap:10px;padding:18px 0}
     .info-row dt{font-size:12.5px;padding-top:3px}
     .info-row dd{font-size:15px}
-    .phone-line a{font-size:26px}
+    .phone-line a.tel-num{font-size:25px}
+    .phone-stack{gap:14px}
     .hours li{font-size:14.5px}
     .hours li.hours--late{padding:10px 12px;margin:5px -12px}
     .link-card{padding:16px 16px;border-radius:18px;gap:13px}
@@ -560,7 +586,9 @@
     .mobile-bar__call{flex:1;min-width:0;background:var(--accent-strong);color:#fff;font-size:15.5px;box-shadow:0 12px 24px -14px rgba(204,75,26,.7)}
     .mobile-bar__call span{font-variant-numeric:tabular-nums;font-weight:800}
     .mobile-bar__call:active{background:var(--accent-deep)}
-    .mobile-bar__map{flex:none;padding:0 16px;background:var(--white);color:var(--ink);border:1px solid var(--line-strong);font-size:14.5px}
+    .mobile-bar__sms{flex:1;min-width:0;background:var(--white);color:var(--ink);border:1px solid rgba(232,93,42,.45);font-size:15px}
+    .mobile-bar__sms svg{color:var(--accent-ink)}
+    .mobile-bar__sms:active{background:var(--accent-soft)}
     .toast{bottom:calc(94px + env(safe-area-inset-bottom,0px));font-size:13.5px;padding:11px 18px}
   }
 
@@ -590,8 +618,8 @@
     .mobile-bar{gap:8px;padding-inline:12px}
     .mobile-bar__call{font-size:13.5px;gap:5px}
     .mobile-bar__call svg{width:16px;height:16px}
-    .mobile-bar__map{padding:0 12px;font-size:13.5px}
-    .mobile-bar__map svg{width:16px;height:16px}
+    .mobile-bar__sms{font-size:13.5px;gap:5px}
+    .mobile-bar__sms svg{width:16px;height:16px}
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -640,6 +668,10 @@
           <a class="btn btn-primary btn-hero" href="tel:02-443-6100" aria-label="전화 상담 02-443-6100">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>02-443-6100 전화 상담</span>
+          </a>
+          <a class="btn btn-sms btn-hero" href="sms:010-9495-1717" aria-label="문자 상담 010-9495-1717">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>문자 상담 (010-9495-1717)</span>
           </a>
           <a class="btn btn-ghost btn-hero" href="#visit">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -777,12 +809,35 @@
             <div class="info-row">
               <dt>전화</dt>
               <dd>
-                <div class="phone-line">
-                  <a href="tel:02-443-6100">02-443-6100</a>
-                  <button class="copy-btn" type="button" data-copy="02-443-6100" aria-label="전화번호 02-443-6100 복사">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
-                    <span class="copy-label" data-orig="번호 복사">번호 복사</span>
-                  </button>
+                <div class="phone-stack">
+                  <div class="phone-item">
+                    <div class="phone-head">
+                      <span class="phone-label">대표전화</span>
+                      <button class="copy-btn" type="button" data-copy="02-443-6100" aria-label="대표전화 02-443-6100 복사">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                        <span class="copy-label" data-orig="번호 복사">번호 복사</span>
+                      </button>
+                    </div>
+                    <div class="phone-line">
+                      <a class="tel-num" href="tel:02-443-6100">02-443-6100</a>
+                    </div>
+                  </div>
+                  <div class="phone-item">
+                    <div class="phone-head">
+                      <span class="phone-label">휴대전화 · 문자</span>
+                      <button class="copy-btn" type="button" data-copy="010-9495-1717" aria-label="휴대전화 010-9495-1717 복사">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+                        <span class="copy-label" data-orig="번호 복사">번호 복사</span>
+                      </button>
+                    </div>
+                    <div class="phone-line">
+                      <a class="tel-num" href="tel:010-9495-1717">010-9495-1717</a>
+                      <a class="sms-chip" href="sms:010-9495-1717" aria-label="010-9495-1717로 문자 보내기">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        <span>문자 보내기</span>
+                      </a>
+                    </div>
+                  </div>
                 </div>
               </dd>
             </div>
@@ -876,7 +931,7 @@
       </div>
     </div>
     <p class="legal">송파파인타운부동산중개 · 대표 김덕임(개업공인중개사) · 등록번호 <span class="nowrap">제11710-2016-00240호</span> · 사업자등록번호 <span class="nowrap">576-20-00373</span></p>
-    <p class="legal">서울 송파구 충민로 152, 송파파인타운3단지 상가동 106호 · <span class="nowrap">TEL 02-443-6100</span> · <span class="nowrap">FAX 02-443-6400</span></p>
+    <p class="legal">서울 송파구 충민로 152, 송파파인타운3단지 상가동 106호 · <span class="nowrap">TEL 02-443-6100</span> · <span class="nowrap">휴대전화 010-9495-1717</span> · <span class="nowrap">FAX 02-443-6400</span></p>
     <p class="copyright">© 송파파인타운부동산중개. All rights reserved.</p>
   </div>
 </footer>
@@ -885,12 +940,11 @@
 <nav class="mobile-bar" aria-label="빠른 상담">
   <a class="mobile-bar__call" href="tel:02-443-6100" aria-label="전화 상담 02-443-6100">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    <span>전화 상담</span>
     <span>02-443-6100</span>
   </a>
-  <a class="mobile-bar__map" href="#visit" aria-label="오시는 길 보기">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-    <span>지도 보기</span>
+  <a class="mobile-bar__sms" href="sms:010-9495-1717" aria-label="문자 상담 010-9495-1717">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    <span>문자 상담</span>
   </a>
 </nav>
 
@@ -951,7 +1005,7 @@
       var value = btn.getAttribute("data-copy");
       copyText(value).then(function (ok) {
         if (!ok) { toast("길게 눌러 직접 복사해 주세요"); return; }
-        var isPhone = value.indexOf("02-") === 0;
+        var isPhone = /^0\d{1,2}-/.test(value);
         toast(isPhone ? "전화번호를 복사했습니다" : "주소를 복사했습니다");
         var label = btn.querySelector(".copy-label");
         btn.classList.add("is-done");
