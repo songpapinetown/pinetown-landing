@@ -492,6 +492,64 @@
   }
   .toast.is-on{opacity:1;transform:translate(-50%,0)}
 
+  /* ================= 중개보수 요율표 ================= */
+  .rates{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:86px}
+  .rates-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:22px;align-items:start}
+  .rates-side{display:flex;flex-direction:column;gap:22px;min-width:0}
+  .rate-card{
+    background:var(--paper);border:1px solid var(--line);border-radius:26px;
+    padding:clamp(22px,2.6vw,32px);min-width:0;
+  }
+  .rate-card-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:16px}
+  .rate-card-head h3{font-size:21px;font-weight:800;letter-spacing:-0.03em;line-height:1.35}
+  .rate-meta{font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:-0.01em}
+  .rate-badge{margin-left:auto;padding:4px 11px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);font-size:12px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-0.01em}
+
+  .rate-table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.42}
+  .rate-table thead th{
+    padding:0 0 8px;border-bottom:1px solid var(--line-strong);
+    font-size:12px;font-weight:800;color:var(--ink-3);letter-spacing:.02em;text-align:left;white-space:nowrap;
+  }
+  .rate-table thead th:nth-child(n+2),.rate-table tbody td:nth-child(n+2){text-align:right;padding-left:8px}
+  .rate-table tbody td{
+    padding:9px 0;border-bottom:1px dashed var(--line-strong);
+    color:var(--ink);font-weight:600;vertical-align:middle;
+  }
+  .rate-table tbody tr.rate-group th{
+    padding:16px 0 6px;border-bottom:1px solid rgba(232,93,42,.32);
+    text-align:left;font-size:13.5px;font-weight:800;color:var(--accent-ink);letter-spacing:-0.01em;
+  }
+  .rate-table tbody tr:first-child th{padding-top:2px}
+  .rate-table tbody tr:last-child td{border-bottom:0;padding-bottom:0}
+  .rate-table tbody td:first-child{padding-right:10px}
+  .rate-table td strong{font-size:16.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+  .rate-table .rate-permille{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.3;letter-spacing:0}
+  .rate-table td.rate-none{color:var(--muted);font-weight:600}
+
+  .fee-rows{display:flex;flex-direction:column}
+  .fee-rows > li{padding:16px 0;border-bottom:1px dashed var(--line-strong)}
+  .fee-rows > li:first-child{padding-top:2px}
+  .fee-rows > li:last-child{border-bottom:0;padding-bottom:0}
+  .fee-cond{margin-bottom:10px;font-size:13.5px;font-weight:700;color:var(--ink-3);line-height:1.55}
+  .fee-pairs{display:flex;flex-direction:column;gap:8px}
+  .fee-pair{display:flex;align-items:baseline;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+  .fee-pair dt{font-size:14.5px;font-weight:700;color:var(--ink-2)}
+  .fee-pair dd{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .fee-pair dd strong{font-size:17.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+  .fee-pair dd span{font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .rate-note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;line-height:1.68;color:var(--ink-3);font-weight:500}
+
+  .rate-notes{
+    margin-top:22px;background:var(--paper);border:1px solid var(--line);border-radius:26px;
+    padding:clamp(22px,2.6vw,30px);
+  }
+  .rate-notes h3{font-size:16.5px;font-weight:800;letter-spacing:-0.02em;margin-bottom:12px}
+  .rate-note-list{display:flex;flex-direction:column;gap:9px}
+  .rate-note-list li{position:relative;padding-left:14px;font-size:13.5px;line-height:1.68;color:var(--ink-2);font-weight:500}
+  .rate-note-list li::before{content:"";position:absolute;left:0;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .rate-note-list strong{font-weight:800;color:var(--ink)}
+  .rate-source{margin-top:12px;font-size:12px;color:var(--muted);font-weight:500}
+
   /* ================= 반응형 ================= */
   @media (max-width: 1020px){
     .header-hours{display:none}
@@ -546,6 +604,27 @@
     .step-num{margin-bottom:0;padding:5px 11px;font-size:13px;margin-top:1px}
     .step h3{font-size:18px}
     .step p{margin-top:6px;font-size:14.5px}
+
+    .rates-grid{grid-template-columns:1fr;gap:14px}
+    .rates-side{gap:14px}
+    .rate-card{padding:22px 18px;border-radius:22px}
+    .rate-card-head{margin-bottom:14px}
+    .rate-card-head h3{font-size:18.5px}
+    .rate-badge{font-size:11.5px;padding:4px 9px}
+    .rate-meta{font-size:12.5px}
+    .rate-table{font-size:13.5px}
+    .rate-table tbody td{padding:8px 0}
+    .rate-table tbody tr.rate-group th{padding:14px 0 6px;font-size:13px}
+    .rate-table td strong{font-size:15.5px}
+    .rate-table .rate-permille{font-size:10.5px}
+    .fee-rows > li{padding:14px 0}
+    .fee-cond{font-size:13px;margin-bottom:8px}
+    .fee-pair dt{font-size:14px}
+    .fee-pair dd strong{font-size:16.5px}
+    .rate-note{font-size:12px}
+    .rate-notes{margin-top:14px;padding:22px 18px;border-radius:22px}
+    .rate-notes h3{font-size:15.5px}
+    .rate-note-list li{font-size:13px}
 
     .visit-grid{grid-template-columns:1fr;gap:18px}
     .visit-card{padding:22px 20px;border-radius:22px}
@@ -608,6 +687,11 @@
   }
 
   @media (max-width: 359px){
+    .rate-table{font-size:12.5px}
+    .rate-table td strong{font-size:14.5px}
+    .rate-card{padding:20px 15px}
+    .rate-badge{font-size:11px;padding:3px 8px}
+    .fee-pair dd strong{font-size:15.5px}
     .header-inner{gap:6px}
     .brand{gap:6px}
     .brand-mark{width:30px;height:30px;border-radius:8px}
@@ -779,6 +863,101 @@
           </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <!-- ================= 중개보수 요율표 ================= -->
+  <section class="section rates" id="rates" aria-labelledby="ratesTitle">
+    <div class="container">
+      <header class="sec-head">
+        <p class="sec-kicker">중개보수 안내</p>
+        <h2 id="ratesTitle">서울특별시 부동산 중개보수 요율표</h2>
+        <p class="sec-lead">중개보수는 거래금액 × 상한요율 이내에서 중개의뢰인과 개업공인중개사가 서로 협의하여 결정합니다. 부가가치세는 별도입니다.</p>
+      </header>
+
+      <div class="rates-grid">
+        <article class="rate-card" aria-labelledby="rateHouse">
+          <div class="rate-card-head">
+            <h3 id="rateHouse">주택</h3>
+            <span class="rate-meta">주택의 부속토지·주택분양권 포함</span>
+            <span class="rate-badge">2021. 10. 19. 시행</span>
+          </div>
+          <table class="rate-table" aria-label="주택 중개보수 상한요율">
+            <thead>
+              <tr><th scope="col">거래금액</th><th scope="col">상한요율</th><th scope="col">한도액</th></tr>
+            </thead>
+            <tbody>
+              <tr class="rate-group"><th colspan="3" scope="rowgroup">매매 · 교환</th></tr>
+              <tr><td>5천만원 미만</td><td><strong>0.6%</strong><span class="rate-permille">1천분의 6</span></td><td>25만원</td></tr>
+              <tr><td>5천만원 이상 ~ 2억원 미만</td><td><strong>0.5%</strong><span class="rate-permille">1천분의 5</span></td><td>80만원</td></tr>
+              <tr><td>2억원 이상 ~ 9억원 미만</td><td><strong>0.4%</strong><span class="rate-permille">1천분의 4</span></td><td class="rate-none">없음</td></tr>
+              <tr><td>9억원 이상 ~ 12억원 미만</td><td><strong>0.5%</strong><span class="rate-permille">1천분의 5</span></td><td class="rate-none">없음</td></tr>
+              <tr><td>12억원 이상 ~ 15억원 미만</td><td><strong>0.6%</strong><span class="rate-permille">1천분의 6</span></td><td class="rate-none">없음</td></tr>
+              <tr><td>15억원 이상</td><td><strong>0.7%</strong><span class="rate-permille">1천분의 7</span></td><td class="rate-none">없음</td></tr>
+              <tr class="rate-group"><th colspan="3" scope="rowgroup">임대차 등 (매매·교환 외)</th></tr>
+              <tr><td>5천만원 미만</td><td><strong>0.5%</strong><span class="rate-permille">1천분의 5</span></td><td>20만원</td></tr>
+              <tr><td>5천만원 이상 ~ 1억원 미만</td><td><strong>0.4%</strong><span class="rate-permille">1천분의 4</span></td><td>30만원</td></tr>
+              <tr><td>1억원 이상 ~ 6억원 미만</td><td><strong>0.3%</strong><span class="rate-permille">1천분의 3</span></td><td class="rate-none">없음</td></tr>
+              <tr><td>6억원 이상 ~ 12억원 미만</td><td><strong>0.4%</strong><span class="rate-permille">1천분의 4</span></td><td class="rate-none">없음</td></tr>
+              <tr><td>12억원 이상 ~ 15억원 미만</td><td><strong>0.5%</strong><span class="rate-permille">1천분의 5</span></td><td class="rate-none">없음</td></tr>
+              <tr><td>15억원 이상</td><td><strong>0.6%</strong><span class="rate-permille">1천분의 6</span></td><td class="rate-none">없음</td></tr>
+            </tbody>
+          </table>
+          <p class="rate-note">※ 중개보수는 거래금액 × 상한요율 이내에서 결정합니다. 단, 이때 계산된 금액은 한도액을 초과할 수 없습니다. (공인중개사법 시행규칙 제20조제1항·별표1)</p>
+        </article>
+
+        <div class="rates-side">
+          <article class="rate-card" aria-labelledby="rateOffi">
+            <div class="rate-card-head">
+              <h3 id="rateOffi">오피스텔</h3>
+              <span class="rate-badge">2015. 1. 6. 시행</span>
+            </div>
+            <ul class="fee-rows">
+              <li>
+                <p class="fee-cond">전용면적 85㎡ 이하, 일정설비(전용입식 부엌·전용 수세식 화장실·목욕시설 등)를 갖춘 경우</p>
+                <dl class="fee-pairs">
+                  <div class="fee-pair"><dt>매매 · 교환</dt><dd><strong>0.5%</strong><span>1천분의 5</span></dd></div>
+                  <div class="fee-pair"><dt>임대차 등</dt><dd><strong>0.4%</strong><span>1천분의 4</span></dd></div>
+                </dl>
+              </li>
+              <li>
+                <p class="fee-cond">위 적용대상 외의 경우</p>
+                <dl class="fee-pairs">
+                  <div class="fee-pair"><dt>매매 · 교환 · 임대차 등</dt><dd><strong>0.9% 이내 협의</strong><span>법정 상한 1천분의 9</span></dd></div>
+                </dl>
+              </li>
+            </ul>
+            <p class="rate-note">※ 상한요율 1천분의 9 이내에서 개업공인중개사가 정한 상한요율 이내에서 중개의뢰인과 개업공인중개사가 서로 협의하여 결정합니다. 보수 요율 결정과 거래금액 산정은 「주택」과 같습니다. (공인중개사법 시행규칙 제20조제4항)</p>
+          </article>
+
+          <article class="rate-card" aria-labelledby="rateOther">
+            <div class="rate-card-head">
+              <h3 id="rateOther">주택 · 오피스텔 외</h3>
+              <span class="rate-meta">토지, 상가 등</span>
+              <span class="rate-badge">2015. 1. 6. 시행</span>
+            </div>
+            <ul class="fee-rows">
+              <li>
+                <dl class="fee-pairs">
+                  <div class="fee-pair"><dt>매매 · 교환 · 임대차 등</dt><dd><strong>0.9% 이내 협의</strong><span>거래금액의 1천분의 9 이내</span></dd></div>
+                </dl>
+              </li>
+            </ul>
+            <p class="rate-note">※ 상한요율 1천분의 9 이내에서 개업공인중개사가 정한 상한요율 이내에서 서로 협의하여 결정합니다. 거래금액 산정은 「주택」과 같습니다. (공인중개사법 시행규칙 제20조제4항)</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="rate-notes">
+        <h3>중개보수 적용 기준</h3>
+        <ul class="rate-note-list">
+          <li><strong>요율 결정</strong> — 중개보수는 거래금액 × 상한요율 이내에서 결정됩니다. 단, 이때 계산된 금액은 한도액을 초과할 수 없습니다.</li>
+          <li><strong>거래금액 산정</strong> — 매매: 매매가격 / 교환: 교환대상 중 가격이 큰 중개대상물의 가격 / 분양권: 거래당사자가 확인한 금액(융자 포함) + 프리미엄 / 전세: 전세금 / 월세: 보증금 + (월차임 × 100). 단, 계산된 금액이 5천만원 미만이면 보증금 + (월차임 × 70)</li>
+          <li><strong>협의 결정</strong> — 중개보수는 상한요율 이내에서 중개의뢰인과 개업공인중개사가 서로 협의하여 결정합니다. (공인중개사법 시행규칙 제20조제1항·제4항)</li>
+          <li><strong>부가가치세</strong> — 부가가치세는 별도입니다.</li>
+        </ul>
+        <p class="rate-source">출처: 서울특별시 부동산 중개보수 요율표 (서울특별시)</p>
+      </div>
     </div>
   </section>
 
