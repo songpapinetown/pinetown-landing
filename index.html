@@ -549,6 +549,29 @@
   .rate-note-list strong{font-weight:800;color:var(--ink)}
   .rate-source{margin-top:12px;font-size:12px;color:var(--muted);font-weight:500}
 
+  /* 요율표 이미지 */
+  .rate-figure{
+    margin-top:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,2.4vw,30px);
+    align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:26px;
+    padding:clamp(18px,2.4vw,26px);
+  }
+  .rate-figure-thumb{
+    display:block;width:clamp(150px,20vw,236px);
+    border-radius:14px;overflow:hidden;background:var(--white);
+    border:1px solid var(--line-strong);
+    box-shadow:0 18px 36px -24px rgba(60,30,12,.45);
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .rate-figure-thumb:hover{transform:translateY(-2px);box-shadow:0 22px 40px -22px rgba(60,30,12,.5)}
+  .rate-figure-thumb img{width:100%;height:auto;aspect-ratio:1080/1550}
+  .rate-figure-body{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+  .rate-figure-body .rate-figure-kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--accent-ink);letter-spacing:.02em;max-width:none}
+  .rate-figure-kicker::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--accent)}
+  .rate-figure-body h3{font-size:clamp(19px,2vw,24px);font-weight:800;letter-spacing:-0.03em;line-height:1.35}
+  .rate-figure-body p{max-width:520px;font-size:13.5px;line-height:1.65;font-weight:500;color:var(--ink-3)}
+  .rate-figure-btn{margin-top:6px;height:50px;padding:0 20px;font-size:15.5px}
+  .rate-figure-btn svg{width:17px;height:17px}
+
   /* ================= 반응형 ================= */
   @media (max-width: 1020px){
     .header-hours{display:none}
@@ -624,6 +647,11 @@
     .rate-notes{margin-top:14px;padding:22px 18px;border-radius:22px}
     .rate-notes h3{font-size:15.5px}
     .rate-note-list li{font-size:13px}
+    .rate-figure{margin-top:14px;padding:18px;border-radius:22px;gap:16px}
+    .rate-figure-thumb{width:clamp(108px,22vw,150px)}
+    .rate-figure-body h3{font-size:18px}
+    .rate-figure-body p{font-size:12.5px;line-height:1.6}
+    .rate-figure-btn{height:46px;padding:0 16px;font-size:14.5px}
 
     .visit-grid{grid-template-columns:1fr;gap:18px}
     .visit-card{padding:22px 20px;border-radius:22px}
@@ -673,6 +701,14 @@
   @media (min-width: 600px) and (max-width: 899px){
     .hero-actions .btn-hero{flex:0 1 auto;min-width:230px}
     .hero-photo{max-width:600px;margin-inline:auto}
+  }
+
+  @media (max-width: 599px){
+    .rate-figure{grid-template-columns:1fr;justify-items:center;text-align:center;gap:16px;padding:22px 18px}
+    .rate-figure-thumb{width:190px}
+    .rate-figure-body{align-items:center}
+    .rate-figure-body p{font-size:13px}
+    .rate-figure-btn{width:100%;margin-top:4px}
   }
 
   @media (max-width: 400px){
@@ -957,6 +993,21 @@
         </ul>
         <p class="rate-source">출처: 서울특별시 부동산 중개보수 요율표 (서울특별시)</p>
       </div>
+
+      <figure class="rate-figure" id="rateImage">
+        <a class="rate-figure-thumb" href="assets/commission-rates.png" target="_blank" rel="noopener" aria-label="서울특별시 부동산 중개보수 요율표 이미지 크게 보기 (새 창)">
+          <img src="assets/commission-rates.png" alt="서울특별시 부동산 중개보수 요율표 이미지 — 2021. 10. 19. 시행. 주택 매매·교환, 임대차 등 거래금액 구간별 상한요율·한도액, 오피스텔, 주택·오피스텔 외(토지·상가 등) 요율" width="1080" height="1550" loading="lazy" decoding="async">
+        </a>
+        <figcaption class="rate-figure-body">
+          <p class="rate-figure-kicker">요율표 이미지</p>
+          <h3>중개보수 요율표, 이미지 한 장으로</h3>
+          <p>휴대폰에 저장해 두거나 사무실에 게시하기 좋은 세로형 요율표 이미지입니다. 원본 크기(1080×1550)로 새 창에서 열립니다.</p>
+          <a class="btn btn-ghost rate-figure-btn" href="assets/commission-rates.png" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-8 8"/><path d="M18 14v5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h5"/></svg>
+            요율표 이미지 크게 보기 / 저장
+          </a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
