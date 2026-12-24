@@ -46,9 +46,8 @@
     "addressCountry": "KR"
   },
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Saturday"], "opens": "09:30", "closes": "19:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "21:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday","Monday"], "opens": "00:00", "closes": "00:00" }
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Saturday"], "opens": "09:30", "closes": "21:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "21:00" }
   ]
 }
 </script>
@@ -645,7 +644,7 @@
     <div class="header-right">
       <span class="header-hours">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-        화~목·토 09:30~19:00 · 금 09:00~21:00 · 일·월 휴무
+        화~목·토 09:30~21:00 · 금 09:00~21:00 · 일·월 휴무
       </span>
       <a class="btn btn-primary header-call" href="tel:02-443-6100" aria-label="전화 상담 02-443-6100">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -683,7 +682,7 @@
         <div class="hero-meta">
           <p class="hero-hours">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-            화~목·토 09:30~19:00 · 금 09:00~21:00 · 일·월요일 휴무
+            화~목·토 09:30~21:00 · 금 09:00~21:00 · 일·월요일 휴무
           </p>
           <button class="copy-btn" type="button" data-copy="02-443-6100" aria-label="전화번호 02-443-6100 복사">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -848,8 +847,8 @@
               <dd>
                 <span class="open-badge" id="openStatus"><span class="open-dot" aria-hidden="true"></span><span id="openStatusText">영업시간 안내</span></span>
                 <ul class="hours">
-                  <li><span>화~목 · 토요일</span><strong>09:30 ~ 19:00</strong></li>
-                  <li class="hours--late"><span>금요일</span><strong>09:00 ~ 21:00</strong></li>
+                  <li><span>화~목 · 토요일</span><strong>09:30 ~ 21:00</strong></li>
+                  <li><span>금요일</span><strong>09:00 ~ 21:00</strong></li>
                   <li class="hours--off"><span>일·월요일</span><strong>휴무</strong></li>
                 </ul>
               </dd>
@@ -1050,8 +1049,8 @@
         open = mins >= 540 && mins < 1260;
         text = open ? "지금 영업 중 · 21:00까지" : (mins < 540 ? "09:00에 문을 엽니다" : "오늘 영업을 마쳤습니다");
       } else {
-        open = mins >= 570 && mins < 1140;
-        text = open ? "지금 영업 중 · 19:00까지" : (mins < 570 ? "09:30에 문을 엽니다" : "오늘 영업을 마쳤습니다");
+        open = mins >= 570 && mins < 1260;
+        text = open ? "지금 영업 중 · 21:00까지" : (mins < 570 ? "09:30에 문을 엽니다" : "오늘 영업을 마쳤습니다");
       }
       badgeText.textContent = text;
       badge.classList.toggle("is-open", open);
